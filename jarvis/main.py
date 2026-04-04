@@ -16,7 +16,12 @@ def run_cli(voice: bool = False) -> None:
     storage = Storage(settings.db_path)
     orchestrator = JarvisOrchestrator(
         storage=storage,
-        model_client=ModelClient(settings.model_provider, settings.model_name),
+        model_client=ModelClient(
+            settings.model_provider,
+            settings.model_name,
+            api_key=settings.openai_api_key,
+            base_url=settings.openai_base_url,
+        ),
     )
 
     console = Console()

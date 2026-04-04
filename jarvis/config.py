@@ -10,6 +10,8 @@ class Settings:
     name: str = os.getenv("JARVIS_NAME", "Jarvis")
     model_provider: str = os.getenv("JARVIS_MODEL_PROVIDER", "local")
     model_name: str = os.getenv("JARVIS_MODEL_NAME", "gpt-oss")
+    openai_api_key: str = os.getenv("OPENAI_API_KEY", "")
+    openai_base_url: str = os.getenv("OPENAI_BASE_URL", "")
     voice_enabled: bool = os.getenv("JARVIS_VOICE_ENABLED", "false").lower() == "true"
     voice_profile: str = os.getenv("JARVIS_VOICE_PROFILE", "jarvis")
     db_path: str = os.getenv("JARVIS_DB_PATH", "jarvis.db")

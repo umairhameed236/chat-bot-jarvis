@@ -9,11 +9,19 @@ from jarvis.orchestrator import JarvisOrchestrator
 from jarvis.services.model_client import ModelClient
 from jarvis.services.storage import Storage
 
-app = FastAPI(title="Jarvis API", version="1.1.0")
+app = FastAPI(title="Jarvis API", version="1.2.0")
 
 settings = get_settings()
 storage = Storage(settings.db_path)
-orchestrator = JarvisOrchestrator(storage, ModelClient(settings.model_provider, settings.model_name))
+orchestrator = JarvisOrchestrator(
+    storage,
+    ModelClient(
+        settings.model_provider,
+        settings.model_name,
+        api_key=settings.openai_api_key,
+        base_url=settings.openai_base_url,
+    ),
+)
 
 
 class ChatRequest(BaseModel):

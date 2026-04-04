@@ -98,8 +98,10 @@ Example values:
 
 ```env
 JARVIS_NAME=Jarvis
-JARVIS_MODEL_PROVIDER=local
-JARVIS_MODEL_NAME=gpt-oss
+JARVIS_MODEL_PROVIDER=openai
+JARVIS_MODEL_NAME=gpt-4o-mini
+OPENAI_API_KEY=your_api_key_here
+OPENAI_BASE_URL=
 JARVIS_VOICE_ENABLED=false
 JARVIS_VOICE_PROFILE=jarvis
 JARVIS_DB_PATH=jarvis.db
@@ -139,3 +141,9 @@ Dependency install likely failed; rerun setup script and fix first error shown.
 - DevOps outputs are suggestions, not auto-executed commands
 - Email agent is scaffolding (safe default)
 - Review all automation before production use
+
+
+## 10) OpenAI notes
+
+- Do not duplicate `JARVIS_MODEL_NAME` in `.env` (last value wins).
+- If using OpenAI, set `JARVIS_MODEL_PROVIDER=openai` and `OPENAI_API_KEY`.
