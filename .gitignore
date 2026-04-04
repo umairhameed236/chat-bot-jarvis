@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+.venv/
+.env
+jarvis.db
+.pytest_cache/

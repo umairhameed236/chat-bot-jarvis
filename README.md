@@ -1,0 +1,141 @@
+# Jarvis (Windows 11 Local Assistant)
+
+A local-first Jarvis assistant for:
+- DevOps support
+- AI engineering guidance
+- Task management
+- Motivation coaching
+- Voice interaction
+
+---
+
+## 1) What you get
+
+- **CLI assistant** (`python -m jarvis.main`)
+- **Local web chat page** (`http://127.0.0.1:8787/`)
+- **API docs** (`http://127.0.0.1:8787/docs`)
+- **SQLite memory + tasks**
+- **Jarvis voice profile** (SAPI via `pyttsx3`, configurable)
+
+---
+
+## 2) Requirements
+
+- Windows 11
+- Python **3.11 / 3.12 / 3.13** (avoid 3.14 for now)
+- Internet (first-time package install)
+
+---
+
+## 3) Fastest install (Windows)
+
+From project root in PowerShell:
+
+```powershell
+.\run_jarvis_windows.bat
+```
+
+This will:
+1. Create `.venv`
+2. Install `requirements.txt`
+3. Create `.env` from `.env.example` if missing
+4. Start CLI mode
+
+If setup fails, it now stops and shows the real error.
+
+---
+
+## 4) Manual run commands
+
+### Setup only
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\scripts\windows\setup_windows.ps1
+```
+
+### Start CLI
+
+```powershell
+.\scripts\windows\start_cli.bat
+```
+
+### Start API (web UI + docs)
+
+```powershell
+.\scripts\windows\start_api.bat
+```
+
+Open:
+- Chat page: `http://127.0.0.1:8787/`
+- Swagger docs: `http://127.0.0.1:8787/docs`
+
+---
+
+## 5) Voice setup (Jarvis voice)
+
+Jarvis uses `pyttsx3` and tries to pick a deeper English voice profile by default.
+
+In `.env`:
+
+```env
+JARVIS_VOICE_ENABLED=true
+JARVIS_VOICE_PROFILE=jarvis
+```
+
+Run with mic input enabled:
+
+```powershell
+.venv\Scripts\python.exe -m jarvis.main --voice
+```
+
+If mic input is noisy, move closer to mic and reduce background noise.
+
+---
+
+## 6) .env configuration
+
+Example values:
+
+```env
+JARVIS_NAME=Jarvis
+JARVIS_MODEL_PROVIDER=local
+JARVIS_MODEL_NAME=gpt-oss
+JARVIS_VOICE_ENABLED=false
+JARVIS_VOICE_PROFILE=jarvis
+JARVIS_DB_PATH=jarvis.db
+```
+
+---
+
+## 7) Quick usage examples
+
+In CLI/web:
+
+- `task add Review kubernetes alerts`
+- `task list`
+- `Need help with kubernetes incident response`
+- `Give me an AI eval checklist for my RAG app`
+- `Motivate me to finish my deployment tasks`
+
+---
+
+## 8) Troubleshooting
+
+### Error about `pydantic-core` / Rust / Cargo
+Use Python **3.12** (recommended). Python 3.14 may try unsupported source builds.
+
+### `ModuleNotFoundError: rich`
+Dependency install likely failed; rerun setup script and fix first error shown.
+
+### Voice not speaking
+- Keep `JARVIS_VOICE_ENABLED=true`
+- Ensure Windows audio output device is working
+- Try CLI text mode first to confirm core functionality
+
+---
+
+## 9) Safety notes
+
+- DevOps outputs are suggestions, not auto-executed commands
+- Email agent is scaffolding (safe default)
+- Review all automation before production use
