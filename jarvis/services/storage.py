@@ -53,6 +53,13 @@ class Storage:
             rows = conn.execute("SELECT id, title, status FROM tasks ORDER BY id DESC").fetchall()
         return [Task(id=r[0], title=r[1], status=r[2]) for r in rows]
 
+    def recent_tasks(self, limit: int = 5) -> list[Task]:
+        with self._connect() as conn:
+            rows = conn.execute(
+                "SELECT id, title, status FROM tasks ORDER BY id DESC LIMIT ?", (limit,)
+            ).fetchall()
+        return [Task(id=r[0], title=r[1], status=r[2]) for r in rows]
+
     def complete_task(self, task_id: int) -> bool:
         with self._connect() as conn:
             cur = conn.execute("UPDATE tasks SET status='done' WHERE id=?", (task_id,))

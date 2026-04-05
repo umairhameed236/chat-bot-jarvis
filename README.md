@@ -12,10 +12,13 @@ A local-first Jarvis assistant for:
 ## 1) What you get
 
 - **CLI assistant** (`python -m jarvis.main`)
+- **Desktop GUI app** (`python -m jarvis.gui_app`)
 - **Local web chat page** (`http://127.0.0.1:8787/`)
 - **API docs** (`http://127.0.0.1:8787/docs`)
 - **SQLite memory + tasks**
 - **Jarvis voice profile** (SAPI via `pyttsx3`, configurable)
+- **Startup daily briefing** (weather + recent tasks + motivation + health tip)
+- **System control commands** (Windows): open YouTube in Chrome, open Word/start writing drafts
 
 ---
 
@@ -59,6 +62,12 @@ powershell -ExecutionPolicy Bypass -File .\scripts\windows\setup_windows.ps1
 .\scripts\windows\start_cli.bat
 ```
 
+### Start Desktop GUI
+
+```powershell
+.\scripts\windows\start_gui.bat
+```
+
 ### Start API (web UI + docs)
 
 ```powershell
@@ -68,6 +77,15 @@ powershell -ExecutionPolicy Bypass -File .\scripts\windows\setup_windows.ps1
 Open:
 - Chat page: `http://127.0.0.1:8787/`
 - Swagger docs: `http://127.0.0.1:8787/docs`
+
+### Build Windows EXE (GUI)
+
+```powershell
+.\scripts\windows\build_gui_exe.bat
+```
+
+After build:
+- EXE path: `dist\JarvisDesktop.exe`
 
 ---
 
@@ -118,6 +136,8 @@ In CLI/web:
 - `Need help with kubernetes incident response`
 - `Give me an AI eval checklist for my RAG app`
 - `Motivate me to finish my deployment tasks`
+- `open youtube in chrome`
+- `open word and start writing Weekly sprint summary`
 
 ---
 

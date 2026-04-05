@@ -26,6 +26,10 @@ def run_cli(voice: bool = False) -> None:
 
     console = Console()
     console.print(f"[bold cyan]{settings.name} ready.[/bold cyan] Type `exit` to quit.")
+    briefing = orchestrator.startup_briefing()
+    console.print(f"[blue]{briefing}[/blue]")
+    if voice or settings.voice_enabled:
+        speak(briefing, profile=settings.voice_profile)
 
     while True:
         user_input = listen().strip() if voice else input("You > ").strip()
