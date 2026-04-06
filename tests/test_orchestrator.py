@@ -23,3 +23,33 @@ def test_devops_routing(tmp_path):
     result = orch.handle("Need help with kubernetes incident")
     assert result.agent == "devops"
     assert "DevOps Plan" in result.message
+
+
+def test_system_control_routing(tmp_path):
+    orch = build_orchestrator(tmp_path)
+    result = orch.handle("open youtube in chrome")
+    assert result.agent == "system-control"
+
+
+def test_startup_briefing_includes_tips(tmp_path):
+    orch = build_orchestrator(tmp_path)
+    orch.handle("task add Prepare weekly report")
+    briefing = orch.startup_briefing()
+    assert "Startup briefing:" in briefing
+    assert "Recent tasks:" in briefing
+    assert "Motivation tip:" in briefing
+    assert "Health tip:" in briefing
+
+
+def test_realtime_agent(tmp_path):
+    orch = build_orchestrator(tmp_path)
+    result = orch.handle("what is current time and location")
+    assert result.agent == "realtime"
+    assert "Date/Time:" in result.message
+
+
+def test_startup_actions_has_music():
+    storage = Storage(":memory:")
+    orch = JarvisOrchestrator(storage, ModelClient("local", "test-model"))
+    actions = orch.startup_actions(play_music=True)
+    assert any("linkin park" in a for a in actions)
