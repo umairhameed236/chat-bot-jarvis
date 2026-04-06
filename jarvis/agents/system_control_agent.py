@@ -12,7 +12,17 @@ class SystemControlAgent(BaseAgent):
 
     def can_handle(self, text: str) -> bool:
         lowered = text.lower()
-        keys = ["open youtube", "open chrome", "open word", "start writing", "launch"]
+        keys = [
+            "open youtube",
+            "open chrome",
+            "open word",
+            "start writing",
+            "launch",
+            "open notepad",
+            "task manager",
+            "open tasks",
+            "play linkin park",
+        ]
         return any(k in lowered for k in keys)
 
     def _open_windows(self, target: str) -> None:
@@ -28,12 +38,23 @@ class SystemControlAgent(BaseAgent):
         lowered = text.lower()
 
         if "youtube" in lowered:
+            if "linkin park" in lowered or "rock" in lowered:
+                self._open_windows("chrome https://www.youtube.com/results?search_query=linkin+park+rock")
+                return AgentResult(self.name, "Opening YouTube with Linkin Park rock tracks in Chrome.")
             self._open_windows("chrome https://www.youtube.com")
             return AgentResult(self.name, "Opening YouTube in Chrome.")
 
         if "open chrome" in lowered:
             self._open_windows("chrome")
             return AgentResult(self.name, "Opening Chrome.")
+
+        if "open notepad" in lowered:
+            self._open_windows("notepad")
+            return AgentResult(self.name, "Opening Notepad.")
+
+        if "task manager" in lowered or "open tasks" in lowered:
+            self._open_windows("taskmgr")
+            return AgentResult(self.name, "Opening Task Manager.")
 
         if "open word" in lowered or "start writing" in lowered:
             draft_text = text
@@ -65,5 +86,5 @@ class SystemControlAgent(BaseAgent):
 
         return AgentResult(
             self.name,
-            "I can open YouTube in Chrome, open Chrome, and open Word/start a writing draft.",
+            "I can open YouTube/Linkin Park, Chrome, Notepad, Task Manager, and open Word/start a writing draft.",
         )

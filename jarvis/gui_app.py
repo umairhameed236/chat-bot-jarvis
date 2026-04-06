@@ -126,6 +126,9 @@ class JarvisDesktopApp:
     def _show_startup_briefing(self) -> None:
         briefing_text = self.orchestrator.startup_briefing()
         self.briefing.config(text=briefing_text)
+        for action in self.orchestrator.startup_actions(play_music=self.settings.startup_music_enabled):
+            result = self.orchestrator.handle(action)
+            self._append(f"{self.settings.name} ({result.agent})", result.message, "assistant")
         if self.settings.voice_enabled:
             threading.Thread(
                 target=speak,

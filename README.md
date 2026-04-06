@@ -19,6 +19,8 @@ A local-first Jarvis assistant for:
 - **Jarvis voice profile** (SAPI via `pyttsx3`, configurable)
 - **Startup daily briefing** (weather + recent tasks + motivation + health tip)
 - **System control commands** (Windows): open YouTube in Chrome, open Word/start writing drafts
+- **Real-time date/time/location agent**
+- **Taste learning profile** (tracks recurring interests and shows in startup briefing)
 
 ---
 
@@ -123,6 +125,7 @@ OPENAI_BASE_URL=
 JARVIS_VOICE_ENABLED=false
 JARVIS_VOICE_PROFILE=jarvis
 JARVIS_DB_PATH=jarvis.db
+JARVIS_STARTUP_MUSIC_ENABLED=true
 ```
 
 ---
@@ -137,7 +140,11 @@ In CLI/web:
 - `Give me an AI eval checklist for my RAG app`
 - `Motivate me to finish my deployment tasks`
 - `open youtube in chrome`
+- `open youtube and play linkin park rock`
 - `open word and start writing Weekly sprint summary`
+- `open notepad`
+- `open tasks`
+- `what is current time and location`
 
 ---
 

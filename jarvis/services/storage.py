@@ -41,6 +41,16 @@ class Storage:
                 )
                 """
             )
+            conn.execute(
+                """
+                CREATE TABLE IF NOT EXISTS preferences (
+                    id INTEGER PRIMARY KEY AUTOINCREMENT,
+                    category TEXT NOT NULL,
+                    value TEXT NOT NULL,
+                    created_at DATETIME DEFAULT CURRENT_TIMESTAMP
+                )
+                """
+            )
 
     def add_task(self, title: str) -> Task:
         with self._connect() as conn:
@@ -75,3 +85,24 @@ class Storage:
                 "SELECT role, content FROM memory ORDER BY id DESC LIMIT ?", (limit,)
             ).fetchall()
         return [(r[0], r[1]) for r in reversed(rows)]
+
+    def add_preference(self, category: str, value: str) -> None:
+        with self._connect() as conn:
+            conn.execute(
+                "INSERT INTO preferences(category, value) VALUES(?, ?)",
+                (category, value),
+            )
+
+    def top_preferences(self, limit: int = 5) -> list[tuple[str, int]]:
+        with self._connect() as conn:
+            rows = conn.execute(
+                """
+                SELECT value, COUNT(*) as c
+                FROM preferences
+                GROUP BY value
+                ORDER BY c DESC, value ASC
+                LIMIT ?
+                """,
+                (limit,),
+            ).fetchall()
+        return [(r[0], r[1]) for r in rows]

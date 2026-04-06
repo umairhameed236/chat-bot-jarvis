@@ -72,7 +72,7 @@ def home() -> str:
     <div id='startup'>Loading startup briefing...</div>
     <div id='chat'></div>
     <form id='f'>
-      <input id='m' placeholder='Try: open youtube in chrome | open word and start writing my plan...' />
+      <input id='m' placeholder='Try: open youtube and play linkin park rock | open word/start writing | what is current time and location' />
       <button type='submit'>Send</button>
       <button class='secondary' id='mic' type='button'>🎤 Speak</button>
     </form>

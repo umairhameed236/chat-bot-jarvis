@@ -19,6 +19,7 @@ class Settings:
     email_smtp_host: str = os.getenv("EMAIL_SMTP_HOST", "")
     email_address: str = os.getenv("EMAIL_ADDRESS", "")
     email_password: str = os.getenv("EMAIL_PASSWORD", "")
+    startup_music_enabled: bool = os.getenv("JARVIS_STARTUP_MUSIC_ENABLED", "true").lower() == "true"
 
 
 def get_settings() -> Settings:
